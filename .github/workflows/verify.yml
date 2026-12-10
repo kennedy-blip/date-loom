@@ -25,6 +25,7 @@ jobs:
       - run: npm test
       - run: npm run test:ui
       - run: npm run build
+      - run: npm run build:booking-api
       - uses: actions/upload-artifact@v4
         with:
           name: date-loom-web-${{ strategy.job-index }}

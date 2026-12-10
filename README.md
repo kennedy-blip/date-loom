@@ -30,7 +30,7 @@ npm run build
 - Jitsi links, settings permission requests, download/export drawer, honest capability inspector.
 - Live vectors for all four JS engines plus recurrence, slot search and energy benchmarks in Admin Inspector. Optional actual Python parity, including runtime/tzdata metadata and offline/unavailable states. The contradictory original slot vector is explicitly disclosed.
 - Python mirrors for recurrence, parser, slot finding and optimizer; shared golden vectors, strict full-output cross-language tests and a read-only fixed-fixture API.
-- Zero-TypeScript source guard, 163 Node engine/storage/parity/client tests plus 12 Python unittest methods, DOM integration harness, timezone-matrix web CI artifacts.
+- Zero-TypeScript source guard, 183 Node engine/storage/parity/client/API/database tests plus 12 Python unittest methods, DOM integration harness, timezone-matrix web CI artifacts.
 
 ## Not complete / not claimed
 
@@ -53,3 +53,5 @@ The Capacitor 6 Android project is in `android/`, with Kotlin entry point and a 
 The **Android preview APK** GitHub workflow runs feature tests, builds the APK, verifies signature/package/version/embedded assets, uploads artifacts and publishes prerelease tag `v1.0.0-build.55` only after success. It does not overwrite an existing release. The download drawer links to that release, not a pretend APK. See `docs/RELEASE-build.55.md` for signing limitations and unfinished features. No native-device verification is claimed.
 
 Published preview: [v1.0.0-build.55](https://github.com/kennedy-blip/date-loom/releases/tag/v1.0.0-build.55). APK assembly, signature, package/version and embedded assets passed in [Android CI](https://github.com/kennedy-blip/date-loom/actions/runs/48460978259). This does not establish native-device acceptance.
+
+The current branch also contains a server-only booking gateway and HTTP boundary with embedded PostgreSQL tests; its private SQL migrations are applied, but the Edge Function and cloud/guest UI are not deployed or connected. See [booking activation gates](docs/BOOKING.md). This work is newer than the tagged preview APK.

@@ -11,7 +11,8 @@
     "dev:api": "node scripts/python.js api",
     "test:python": "node scripts/python.js tests",
     "android:sync": "npm run build && node scripts/capacitor.js sync android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew --no-daemon assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew --no-daemon assembleDebug",
+    "build:booking-api": "node scripts/build-booking-api.js"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.4",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^6.2.4",
+    "@electric-sql/pglite": "^0.6.3",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
     "fake-indexeddb": "^6.2.9",
     "happy-dom": "^21.0.4",

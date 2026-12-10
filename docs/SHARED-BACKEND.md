@@ -20,3 +20,10 @@ Apply the checked-in migration through the project management connection. Never 
 ## Applied verification (2026-12-10)
 
 `dateloom_private_foundation` was applied successfully through the connected project management API. A live metadata query confirmed all three Date Loom tables exist with RLS enabled; `anon` and `authenticated` have neither schema usage nor SELECT/INSERT/UPDATE/DELETE privileges; `service_role` has table access. The four existing `public.aura_*` tables remain present with RLS enabled. This is a metadata/access-grant check, not an end-to-end booking test or a full regression test of Aura Tides.
+
+
+## Transactional gateway increment
+
+Migrations `202612100002_dateloom_gateway.sql` and `202612100003_dateloom_admission.sql` are now applied. They add service-only functions `public.dateloom_gateway` and `public.dateloom_admit`, plus the private RLS-protected `dateloom.request_buckets` table. Live metadata verifies both functions are security-invoker, deny execution to browser roles and allow service-role execution. They do not change any Aura functions/tables or shared Auth settings. The gateway intentionally trusts only its privileged server caller for verified identity and validated working-hours computations; it is not a browser-callable RPC.
+
+The JavaScript service, HTTP transport and server entry are checked in and tested against embedded PostgreSQL, but the Edge Function has not been deployed and the frontend remains local-only. No service-role key was retrieved, put in browser code, or stored in this repository. Multi-connection database and deployed HTTP acceptance are still required.

@@ -40,3 +40,8 @@ Use the release notes and in-app honest-status labels to communicate these limit
 ## Published preview evidence
 
 On 2026-12-10, Android CI run `48460978259` succeeded at commit `736dcf2816bba3651ee7b15c4e780fe32e0973c0`. Tag `v1.0.0-build.55` points to that commit. The public prerelease contains `date-loom-1.0.0-build.55-preview.apk` (3,919,006 bytes), `SHA256SUMS.txt` and `apk-badging.txt`. CI verified the debug APK signature, package `com.dateloom.app`, versionCode 55, versionName `1.0.0-build.55`, and bundled app assets. The later device-test source corrects the template package assertion and checks bundled app assets, but has not run on a device.
+
+
+## Current booking backend work (after the tagged APK)
+
+The current branch adds tested owner/guest service logic, HTTP authentication/validation boundaries, service-only transactional reservation/status SQL, and durable per-page admission. The two new migrations are applied; live role/privilege metadata passed. Node tests now include embedded PostgreSQL execution, not just mock-store tests. This does not close the public-booking acceptance item: the Edge Function is not deployed, frontend cloud/session/guest flows are not connected, and true multi-connection/deployed acceptance remains outstanding. The existing tagged APK is unchanged and still contains the local-only builder.

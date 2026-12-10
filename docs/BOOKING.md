@@ -15,6 +15,24 @@ Implemented in `src/lib/engines/bookingEngine.js` and `python_time/booking.py`:
 
 ## Not yet enabled
 
-The builder and engine are **not an operational booking service**. The booking drawer uses these primitives for owner-only local availability previews. No public guest route, cloud persistence, publication, authentication, transactional reservation, idempotency enforcement, RSVP workflow, email, or notifications were added. Guest validation alone does not confirm availability or authorize a reservation. Request IDs are only validated, not persisted or deduplicated.
+The builder and engine are **not an operational booking service**. The booking drawer uses these primitives for owner-only local availability previews. Public guest UI, cloud-connected owner UI, email and notifications remain unfinished. Later sections describe the newly implemented, but not yet activated, server and database primitives. Guest validation alone does not confirm availability or authorize a reservation. The local preview does not submit request IDs; the new private SQL gateway persists and deduplicates them when called by its trusted server.
 
-The next increment needs a connected online submission service and public guest UI. That service must recheck availability and reserve atomically (including pending requests), protect owner data, enforce request idempotency, and expose only availability—not private calendar details. Offline guest submissions must remain disabled. A dedicated production backend/project must be selected before cloud provisioning; unrelated projects must not be reused implicitly.
+The next increment needs a connected online submission service and public guest UI. That service must recheck availability and reserve atomically (including pending requests), protect owner data, enforce request idempotency, and expose only availability—not private calendar details. Offline guest submissions must remain disabled. The user subsequently approved sharing the Aura Tides project; see `SHARED-BACKEND.md`.
+
+## Transactional booking increment (2026-12-10)
+
+Implemented server-only modules:
+
+- `src/lib/api/bookingService.js`: owner identity is obtained from an injected verified bearer-token authenticator, not a client-supplied actor. Explicit publication, version-checked busy-snapshot replacement, owner-scoped lists/status changes, filtered public availability and opaque-token receipts. Guest validation and working-hour/DST checks reuse the JS engine. Public receipts omit guest name/email/answers and internal owner data.
+- `src/lib/api/bookingHTTP.js`: Supabase Auth verification separate from privileged SQL transport, mandatory durable admission before public actions, 192 KiB bounded request bodies, JSON/method validation, bearer-only authentication, no-store responses and sanitized transport errors. No cookies or service keys are exposed to the browser.
+- `supabase/functions/dateloom-booking/index.js`: JavaScript-only Edge runtime entry. `npm run build:booking-api` bundles server code into ignored `.cache/booking-api/`; this does **not** deploy it.
+- Migration 002: service-only SQL gateway; page-row locking serializes reservations and status updates, compares the computed page revision under lock, rechecks busy/reserved conflicts and notice, and binds retries to the original payload. Snapshot replacement is transactional and stale snapshots (10 minutes) reject new bookings. Confirmed/pending requests block new reservations; terminal statuses cannot be reactivated.
+- Migration 003: separate-transaction guest admission, capped at 120 requests per minute per existing page. One bounded counter per page, not arbitrary visitor-generated records. This is a basic shared-resource limit, **not** DDoS protection, identity verification or protection against targeted exhaustion of a page's quota.
+
+Migrations 002 and 003 were applied to the approved shared project. Live metadata confirms both SQL functions are security-invoker, executable by `service_role`, and not executable by `anon` or `authenticated`. No existing Aura tables or shared Auth settings were changed.
+
+Automated tests execute the migrations and service flows against PGlite's embedded PostgreSQL engine, including role grants, transactional rollback, overlapping/new-slot attempts, idempotency, owner isolation, terminal states, stale/unpublished pages and durable quota reset. HTTP tests verify token handling, validation and secret-error filtering. PGlite is single-connection: these are **not** multi-connection PostgreSQL lock-contention/load tests or deployed guest acceptance.
+
+### Remaining activation gates
+
+The Edge Function is **not deployed** and the web builder still has no cloud sign-in/publication wiring or public guest route. Public submission remains disabled. These implementation primitives must not be presented as working end-to-end online booking yet. Before activation: deploy the reviewed function, wire account/session handling without changing Aura's shared Auth configuration implicitly, implement the guest/receipt UI and explicit calendar reconciliation, and run real HTTP plus multi-connection conflict tests. Snapshot-based conflict checking cannot see offline calendar changes that were never uploaded; automatic cloud sync is a separate unfinished feature.

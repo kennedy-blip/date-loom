@@ -6,11 +6,11 @@ This ledger distinguishes shipped code, automated checks and unfinished acceptan
 
 - JavaScript-only tracked application/configuration sources; zero-TypeScript build guard.
 - 163 Node tests, including shared JS/Python full-output fixtures, seeded scheduling cases, recurrence scopes, conflict/buffer checks, CRDT merge and vault queue behavior.
-- 12 Python unittest methods; local interpreter is Python 3.11.2, not the requested 3.12. CI is configured for 3.12 and must pass separately.
+- 12 Python unittest methods; local interpreter is Python 3.11.2, not the requested 3.12. The GitHub UTC/New York/Nairobi matrix passed on Python 3.12 (run 48460978299).
 - Happy DOM integration: calendar CRUD path, Find, explicit energy proposals, private replica consent/reload, honest offline/online queue states, persistent booking builder and availability preview, Inspector missing-service/verified-fixture/offline states. This is not browser/device testing.
 - Vite production build and bundled-font precache.
 - Capacitor sync embeds the actual production web assets in the native project.
-- Kotlin bridge source and JS bridge contract tests for cache-scoped export/share. Native compilation and device operation must be verified separately.
+- Kotlin bridge source and JS bridge contract tests for cache-scoped export/share. Native compilation passed in Android CI; device operation remains unverified.
 - Production npm dependency audit has zero reported vulnerabilities. Development dependencies retain advisories in the mandated legacy Vite/Capacitor tooling; no blanket audit-clean claim.
 
 ## Cloud state
@@ -36,3 +36,7 @@ The `Android preview APK` workflow must successfully build and verify a debug-si
 - Production web/API deployment and deployed end-to-end verification.
 
 Use the release notes and in-app honest-status labels to communicate these limitations. Do not convert this ledger to all-green based only on unit tests or successful APK assembly.
+
+## Published preview evidence
+
+On 2026-12-10, Android CI run `48460978259` succeeded at commit `736dcf2816bba3651ee7b15c4e780fe32e0973c0`. Tag `v1.0.0-build.55` points to that commit. The public prerelease contains `date-loom-1.0.0-build.55-preview.apk` (3,919,006 bytes), `SHA256SUMS.txt` and `apk-badging.txt`. CI verified the debug APK signature, package `com.dateloom.app`, versionCode 55, versionName `1.0.0-build.55`, and bundled app assets. The later device-test source corrects the template package assertion and checks bundled app assets, but has not run on a device.

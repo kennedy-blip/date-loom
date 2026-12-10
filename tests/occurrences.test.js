@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {calendarOccurrences,editOccurrence,deleteOccurrence} from '../src/lib/engines/occurrences.js';
+const series={id:'series',title:'Standup',start:'2025-03-08T14:00:00.000Z',end:'2025-03-08T14:30:00.000Z',timeZone:'America/New_York',rrule:'FREQ=DAILY;COUNT=4'};
+const occurrences=events=>calendarOccurrences(events,'2025-03-01','2025-04-01');
+test('display recurrence and detach this occurrence',()=>{const all=occurrences([series]);assert.equal(all.length,4);const edited=editOccurrence([series],all[1],{title:'Only today'},'this',()=> 'detached');assert.equal(occurrences(edited).length,4);assert.equal(occurrences(edited).filter(e=>e.title==='Only today').length,1);assert.equal(edited[1].rrule,'');});
+test('split following retains remaining COUNT',()=>{const all=occurrences([series]);const edited=editOccurrence([series],all[2],{title:'New standup'},'following',()=> 'next');const expanded=occurrences(edited);assert.equal(expanded.length,4);assert.equal(expanded.filter(e=>e.title==='New standup').length,2);});
+test('all edit shifts original wall time, not DST UTC delta',()=>{const all=occurrences([series]);const edited=editOccurrence([series],all[1],{start:'2025-03-09T14:00:00.000Z',end:'2025-03-09T14:30:00.000Z',title:'Later'},'all');assert.equal(edited[0].start,'2025-03-08T15:00:00.000Z');assert.equal(occurrences(edited)[1].start,'2025-03-09T14:00:00.000Z');});
+test('delete this, following, or all',()=>{const all=occurrences([series]);assert.equal(occurrences(deleteOccurrence([series],all[1],'this')).length,3);assert.equal(occurrences(deleteOccurrence([series],all[2],'following')).length,2);assert.equal(deleteOccurrence([series],all[1],'all').length,0);});

@@ -1,0 +1,36 @@
+{
+  "name": "date-loom",
+  "version": "1.0.0-build.55",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "npm run guard && vite build && node scripts/precache.js",
+    "guard": "node scripts/guard.js",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node --conditions=browser scripts/test-ui.js",
+    "dev:api": "node scripts/python.js api",
+    "test:python": "node scripts/python.js tests",
+    "android:sync": "npm run build && node scripts/capacitor.js sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew --no-daemon assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-svelte": "^0.468.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "vite": "^5.4.0"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "^8.1.6"
+    }
+  }
+}

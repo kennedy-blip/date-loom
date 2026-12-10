@@ -1,1 +1,53 @@
-# date-loom
+# Date Loom · build 55
+
+A calendar-first Svelte 5 / JavaScript web application. No TypeScript or date libraries.
+
+## Run
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run test:python
+npm run test:ui
+npm run build
+```
+
+## Implemented
+
+- Responsive dark workspace, four live-switchable appearances, mobile frame preview.
+- Day/week/month/agenda, current-time line, week navigation and mini calendar.
+- Local event creation, editing, deletion, drag-create, drag-to-move, pointer/keyboard edge-resize, calendar overlays, title search.
+- Reference-anchored natural-language quick entry: weekdays, relative/explicit dates, times, durations, recurrence, reminders, attendee and video metadata; parse errors stay inline.
+- Exactly five IndexedDB stores; events persist as per-field HLC/LWW registers, with retained deletion tombstones and a transactionally durable outgoing queue. Production service worker precaches the built app and bundled fonts for offline reuse.
+- DST-safe wall-clock recurrence engine (daily/weekly/monthly/yearly, interval, count, inclusive until, BYDAY/ordinals, BYMONTHDAY, BYMONTH, BYSETPOS, WKST). Series display plus this/following/all editing and deletion.
+- ICS round-trip with preserved metadata AND standard RRULE, TZID, EXDATE and reminder properties. UTF-8 line folding, basic external VEVENT import, JSON export and validated calendar share codes.
+- Local booking builder/booking preview; ranked multi-attendee availability search with DST, buffers, supplied free/busy imports and focus exclusion.
+- Energy curve/chronotype editor, cognitive-load and pinning controls, seeded energy-scored optimizer with before/after scores, explicit Accept/Discard and stale-plan protection.
+- Persistent attendee profiles and curve settings, plus downloadable saved-event ICS invitations with stable Jitsi URLs (no message delivery).
+- Consent-based private replica exchange, concurrent-tab-safe event diffs, legacy event migration, a transport-injected retry/acknowledgement runner, and Admin-only sync diagnostics. Cloud transport is explicitly not connected.
+- Per-calendar exports, base64url share envelopes, and printable month HTML.
+- Jitsi links, settings permission requests, download/export drawer, honest capability inspector.
+- Live vectors for all four JS engines plus recurrence, slot search and energy benchmarks in Admin Inspector. Optional actual Python parity, including runtime/tzdata metadata and offline/unavailable states. The contradictory original slot vector is explicitly disclosed.
+- Python mirrors for recurrence, parser, slot finding and optimizer; shared golden vectors, strict full-output cross-language tests and a read-only fixed-fixture API.
+- Zero-TypeScript source guard, 148 Node engine/storage/parity/client tests plus 9 Python unittest cases, DOM integration harness, timezone-matrix web CI artifacts.
+
+## Not complete / not claimed
+
+This is an initial web implementation, not completion of all seven requested phases. Full RFC 5545 coverage beyond the supported recurrence subset, exhaustive natural-language parsing, authenticated cloud transport and automatic remote sync, server-backed guest bookings, WebGL shaders, native exact alarms/widgets, downloadable signed APK and APK CI are not implemented. Focus blocks exclude scheduling suggestions and optimizer moves but do not auto-regenerate. Automatic invitations/RSVP delivery are not implemented. The role selector is a local preview, not security authorization. No cross-device performance budget, real-browser gesture verification, or native-device acceptance is asserted. DOM integration is verified with Happy DOM and fake IndexedDB, not a real browser. Recurrence expansion has bounded output and a 20,000-period safety horizon; month-end recurrence intentionally clamps from the original day as requested, rather than RFC invalid-date skipping. All-series edits retain existing explicit exception instants. Offline availability requires an initial successful production visit and browser storage retention. Fonts are bundled locally rather than fetched from Google.
+
+Development dependency audit reports four Vite 5 / plugin / esbuild advisories (including one high). The requested Vite 5 stack is retained; production runtime dependency audit is clean. Do not expose the development server as a production service.
+
+See [offline/CRDT documentation](docs/OFFLINE-SYNC.md) for merge semantics, consent, limitations and the queue acknowledgement contract.
+
+See [local intelligence documentation](docs/INTELLIGENCE.md) for algorithm details, the defined energy vector, safety constraints, and the supplied slot-vector discrepancy.
+
+See [Python parity documentation](docs/PYTHON-PARITY.md) for setup, tested contracts and the live endpoint. Python targets 3.12 in CI/deployment configuration; the sandbox verification actually ran on 3.11.2. Python is required for parity tests, never for the web build or offline calendar.
+
+The CI intentionally builds a web artifact only; it does not publish a fake APK or claim native verification.
+
+## Android preview and release
+
+The Capacitor 6 Android project is in `android/`, with Kotlin entry point and a private-cache calendar export/share bridge. Run `npm run android:sync` to build and embed the web app. With JDK 17 and Android SDK 34 installed, `npm run android:apk` builds a debug-signed preview (`com.dateloom.app`, versionCode 55). Use the checked-in Capacitor launcher: it adapts Capacitor 6's legacy default import to the patched tar dependency.
+
+The **Android preview APK** GitHub workflow runs feature tests, builds the APK, verifies signature/package/version/embedded assets, uploads artifacts and publishes prerelease tag `v1.0.0-build.55` only after success. It does not overwrite an existing release. The download drawer links to that release, not a pretend APK. See `docs/RELEASE-build.55.md` for signing limitations and unfinished features. No native-device verification is claimed.

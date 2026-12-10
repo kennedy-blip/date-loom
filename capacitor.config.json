@@ -1,0 +1,8 @@
+{
+  "appId": "com.dateloom.app",
+  "appName": "Date Loom",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

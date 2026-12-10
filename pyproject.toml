@@ -1,0 +1,6 @@
+[project]
+name = "date-loom-time"
+version = "1.0.0"
+description = "Optional Python 3.12 parity mirrors for Date Loom"
+requires-python = ">=3.12,<3.13"
+dependencies = ["tzdata==2026.6"]

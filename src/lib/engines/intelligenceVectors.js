@@ -1,0 +1,4 @@
+export const slotVector={attendees:[{id:'a',name:'A',timeZone:'America/New_York',workingHours:{2:[['09:00','17:00']]},busy:[['2025-01-07T13:00:00Z','2025-01-07T15:00:00Z']]},{id:'b',name:'B',timeZone:'Europe/Berlin',workingHours:{2:[['09:00','17:00']]},busy:[['2025-01-07T18:00:00Z','2025-01-07T19:00:00Z']]}],rangeStart:'2025-01-07T00:00:00Z',rangeEnd:'2025-01-08T00:00:00Z',duration:45};
+const event=(id,start,end,extra)=>({id,title:id,start:`2025-01-06T${start}:00.000Z`,end:`2025-01-06T${end}:00.000Z`,...extra});
+export const energyVector={events:[event('Deep report writing','14:00','16:00',{load:'high',flexible:true}),event('Morning anchor','08:00','09:30',{pinned:true,load:'low'}),event('Noon anchor','11:30','12:30',{pinned:true,load:'low'})],timeZone:'UTC',rangeStart:'2025-01-06T00:00:00Z',rangeEnd:'2025-01-07T00:00:00Z',seed:55};
+export const energyExpected={to:'2025-01-06T09:30:00.000Z',end:'2025-01-06T11:30:00.000Z',delta:0.470909};

@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {runGoldenVectors} from '../src/lib/engines/goldenVectors.js';
+import {expandRecurrence,parseRule} from '../src/lib/engines/rruleEngine.js';
+import {parseEvent} from '../src/lib/engines/chronoParse.js';
+import {wallToInstant,instantToWall} from '../src/lib/engines/wallClock.js';
+for(const vector of runGoldenVectors())test(`${vector.engine}: ${vector.name}`,()=>assert.equal(vector.passed,true,JSON.stringify(vector)));
+test('UNTIL inclusive and BYSETPOS last weekday',()=>assert.deepEqual(expandRecurrence({start:'2025-01-01T09:00:00',rrule:'FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1;UNTIL=20250331T090000Z'}),['2025-01-31T09:00:00.000Z','2025-02-28T09:00:00.000Z','2025-03-31T09:00:00.000Z']));
+test('COUNT is not reset by display range',()=>assert.deepEqual(expandRecurrence({start:'2025-01-01T09:00:00',rrule:'FREQ=DAILY;COUNT=3',rangeStart:'2025-01-03',rangeEnd:'2025-02-01'}),['2025-01-03T09:00:00.000Z']));
+test('monthly ordinal, negative month day, yearly month filter',()=>{
+ assert.equal(expandRecurrence({start:'2025-01-01T09:00:00',rrule:'FREQ=MONTHLY;BYDAY=2TU;COUNT=1'})[0],'2025-01-14T09:00:00.000Z');
+ assert.equal(expandRecurrence({start:'2025-02-01T09:00:00',rrule:'FREQ=MONTHLY;BYMONTHDAY=-1;COUNT=1'})[0],'2025-02-28T09:00:00.000Z');
+ assert.equal(expandRecurrence({start:'2025-01-31T09:00:00',rrule:'FREQ=YEARLY;BYMONTH=3;COUNT=1'})[0],'2025-03-31T09:00:00.000Z');
+});
+test('Lord Howe half-hour spring gap',()=>assert.equal(instantToWall(wallToInstant('2025-10-05T02:15:00','Australia/Lord_Howe'),'Australia/Lord_Howe'),'2025-10-05T02:30:00'));
+test('invalid rules rejected',()=>{for(const r of ['FREQ=HOURLY','FREQ=DAILY;INTERVAL=0','FREQ=MONTHLY;BYMONTH=13','FREQ=DAILY;BYDAY=XX','FREQ=DAILY;COUNT=2;UNTIL=20250101T000000Z'])assert.throws(()=>parseRule(r));});
+test('parser reminder is not mistaken for event duration',()=>{const e=parseEvent('Dentist 3/3 at 9:30, 1h, remind me 1h before every year','2025-01-06T10:00:00Z','UTC');assert.equal(e.title,'Dentist');assert.deepEqual(e.reminders,[60]);assert.equal(e.rrule,'FREQ=YEARLY');assert.equal(+new Date(e.end)-new Date(e.start),3600000);});
+test('parser combined duration and noon',()=>{const e=parseEvent('Workshop tomorrow at noon for 1h30 /video','2025-01-06T10:00:00Z','UTC');assert.equal(e.title,'Workshop');assert.equal(e.start,'2025-01-07T12:00:00.000Z');assert.equal(e.end,'2025-01-07T13:30:00.000Z');assert.equal(e.video,true);});
+test('parser named date, future inference, timezone',()=>{assert.equal(parseEvent('Review Mar 3 3pm','2025-04-06T10:00:00Z','UTC').start,'2026-03-03T15:00:00.000Z');assert.equal(parseEvent('Tea at 9:30','2025-01-06T15:00:00Z','America/New_York').start,'2025-01-07T14:30:00.000Z');});
+test('parser requires reference and rejects impossible dates',()=>{assert.throws(()=>parseEvent('Lunch'));assert.throws(()=>parseEvent('Dentist 2/30 9am','2025-01-06T10:00:00Z','UTC'));});

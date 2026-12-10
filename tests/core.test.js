@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseEvent} from '../src/lib/engines/chronoParse.js';import {exportICS,importICS} from '../src/lib/engines/ics.js';
+test('anchored next Tuesday lunch',()=>{const e=parseEvent('Lunch with Sara next Tue 1pm for 45m',new Date(2025,0,6,10));assert.equal(new Date(e.start).getDate(),14);assert.equal(new Date(e.start).getHours(),13);assert.equal((new Date(e.end)-new Date(e.start))/60000,45);assert.equal(e.attendee,'Sara');});
+test('ICS exact local roundtrip',()=>{const e={id:'a',title:'Lunch, team',start:'2025-01-14T13:00:00.000Z',end:'2025-01-14T13:45:00.000Z',calendar:'work'};assert.deepEqual(importICS(exportICS([e])),[e]);});

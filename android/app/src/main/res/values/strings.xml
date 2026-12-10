@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Date Loom</string>
+    <string name="title_activity_main">Date Loom</string>
+    <string name="package_name">com.dateloom.app</string>
+    <string name="custom_url_scheme">com.dateloom.app</string>
+</resources>

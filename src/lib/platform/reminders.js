@@ -21,7 +21,7 @@ export function createReminderScheduler(plugin){
   const snapshot=structuredClone(events);
   const work=async()=>{
    const pending=await plugin.getPending();
-   const owned=pending.notifications.filter(n=>n.extra?.dateLoom===true).map(({id})=>({id}));
+   const owned=pending.notifications.filter(n=>(n.extra?.dateLoom===true||(!enabled&&n.extra?.dateLoomTest===true))).map(({id})=>({id}));
    if(owned.length)await plugin.cancel({notifications:owned});
    if(!enabled)return {count:0,state:'disabled'};
    if((await plugin.checkPermissions()).display!=='granted')return {count:0,state:'permission denied'};

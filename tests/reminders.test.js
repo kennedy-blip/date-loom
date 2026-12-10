@@ -23,3 +23,8 @@ test('permission denial never schedules; errors recover and concurrent edits ser
  await Promise.all([sync([event],true,now),sync([],false,now)]);assert.equal(calls.at(-1)[0],'cancel');
  let fail=true;plugin.getPending=async()=>{if(fail)throw Error('native failure');return {notifications:[]};};await assert.rejects(()=>sync([event],true,now),/native failure/);fail=false;assert.equal((await sync([event],true,now)).count,2);
 });
+test('resume reconciliation preserves a pending delivery test; disable cancels it',async()=>{
+ const {calls,plugin}=mock();plugin.getPending=async()=>({notifications:[{id:2147483647,extra:{dateLoomTest:true}}]});const sync=createReminderScheduler(plugin);
+ await sync([],true,now);assert.equal(calls.length,0);
+ await sync([],false,now);assert.deepEqual(calls,[['cancel',{notifications:[{id:2147483647}]}]]);
+});

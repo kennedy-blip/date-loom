@@ -31,3 +31,13 @@ test('Supabase adapter verifies caller identity separately from service-role SQL
  assert.equal(calls[0].headers.authorization,'Bearer user-token');assert.equal(calls[0].headers.apikey,'public-key');
  assert.equal(calls[1].headers.authorization,'Bearer server-secret');assert.equal(JSON.parse(calls[1].body).actor,'verified-user');
 });
+test('oversized input returns promptly even when stream cancellation never settles',async()=>{
+ const handler=createBookingHTTPHandler({admit:async()=>true,service:{execute:async()=>{throw new Error('Must not execute');}}});
+ for(const withLength of [true,false]){
+  let cancelled=false;
+  const body=new ReadableStream({start(controller){if(!withLength)controller.enqueue(new Uint8Array(192*1024+1));},cancel(){cancelled=true;return new Promise(()=>{});}});
+  const req=new Request('https://example.test',{method:'POST',duplex:'half',headers:{'content-type':'application/json',...(withLength?{'content-length':String(192*1024+1)}:{})},body});
+  let timer;
+  try{const result=await Promise.race([handler(req),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Cancellation stalled response')),2000);})]);assert.equal(result.status,413);assert.equal(cancelled,true);}finally{clearTimeout(timer);}
+ }
+});

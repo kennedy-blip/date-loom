@@ -30,7 +30,7 @@ npm run build
 - Jitsi links, settings permission requests, download/export drawer, honest capability inspector.
 - Live vectors for all four JS engines plus recurrence, slot search and energy benchmarks in Admin Inspector. Optional actual Python parity, including runtime/tzdata metadata and offline/unavailable states. The contradictory original slot vector is explicitly disclosed.
 - Python mirrors for recurrence, parser, slot finding and optimizer; shared golden vectors, strict full-output cross-language tests and a read-only fixed-fixture API.
-- Zero-TypeScript source guard, 183 Node engine/storage/parity/client/API/database tests plus 12 Python unittest methods, DOM integration harness, timezone-matrix web CI artifacts.
+- Zero-TypeScript source guard, 184 Node engine/storage/parity/client/API/database tests plus 12 Python unittest methods, DOM integration harness, timezone-matrix web CI artifacts.
 
 ## Not complete / not claimed
 
@@ -54,4 +54,4 @@ The **Android preview APK** GitHub workflow runs feature tests, builds the APK, 
 
 Published preview: [v1.0.0-build.55](https://github.com/kennedy-blip/date-loom/releases/tag/v1.0.0-build.55). APK assembly, signature, package/version and embedded assets passed in [Android CI](https://github.com/kennedy-blip/date-loom/actions/runs/48460978259). This does not establish native-device acceptance.
 
-The current branch also contains a server-only booking gateway and HTTP boundary with embedded PostgreSQL tests; its private SQL migrations are applied, but the Edge Function and cloud/guest UI are not deployed or connected. See [booking activation gates](docs/BOOKING.md). This work is newer than the tagged preview APK.
+The current branch also contains a server-only booking gateway and HTTP boundary with embedded PostgreSQL tests; its private SQL migrations are applied, and the Edge Function is deployed with anonymous HTTP boundary smoke checks passing; the cloud/guest UI is not connected. See [booking activation gates](docs/BOOKING.md). This work is newer than the tagged preview APK.

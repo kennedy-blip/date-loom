@@ -1,0 +1,20 @@
+name: Deployed booking boundary
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/7d72f316-date-loom]
+    paths:
+      - 'scripts/test-deployed-booking.js'
+      - '.github/workflows/booking-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  deployed-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/test-deployed-booking.js

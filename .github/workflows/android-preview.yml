@@ -49,11 +49,11 @@ jobs:
       - name: Verify installable APK and embedded app
         run: |
           mkdir -p artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/date-loom-1.0.0-build.55-preview.apk
-          APK=artifacts/date-loom-1.0.0-build.55-preview.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/date-loom-1.0.0-build.56-preview.apk
+          APK=artifacts/date-loom-1.0.0-build.56-preview.apk
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
           "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | tee artifacts/apk-badging.txt
-          grep -F "package: name='com.dateloom.app' versionCode='55' versionName='1.0.0-build.55'" artifacts/apk-badging.txt
+          grep -F "package: name='com.dateloom.app' versionCode='56' versionName='1.0.0-build.56'" artifacts/apk-badging.txt
           unzip -l "$APK" | grep 'assets/public/index.html'
           unzip -l "$APK" | grep 'assets/public/assets/index-'
           (cd artifacts && sha256sum *.apk > SHA256SUMS.txt)
@@ -66,9 +66,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          TAG=v1.0.0-build.55
+          TAG=v1.0.0-build.56
           if gh release view "$TAG" --json tagName >/dev/null 2>&1; then
             echo 'Release already exists; refusing to replace its tag or APK. New build is available as a workflow artifact.'
           else
-            gh release create "$TAG" artifacts/* --target "$GITHUB_SHA" --prerelease --title 'Date Loom 1.0.0-build.55 — Android preview' --notes-file docs/RELEASE-build.55.md
+            gh release create "$TAG" artifacts/* --target "$GITHUB_SHA" --prerelease --title 'Date Loom 1.0.0-build.56 — Android preview' --notes-file docs/RELEASE-build.56.md
           fi

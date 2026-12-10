@@ -56,3 +56,11 @@ Current local validation: 184 Node tests, 12 Python unittest methods, DOM integr
 ## Current frontend booking increment
 
 Owner sign-in, explicit publication/unpublication, request confirmation/status UI, public guest/receipt route and explicit calendar reconciliation are now implemented on the branch. Client tokens are memory-only, publication includes explicit busy-data consent, and interrupted guest submissions retain their idempotency token. Added unit and synthetic DOM scenarios pass; this is not yet a successful real-account/deployed booking acceptance run. Signup/account onboarding, permanent web hosting and native-device acceptance remain open. The existing APK release tag is preserved and is not silently replaced with a different commit's assets.
+
+## Superseding status — build.56 preparation (2026-12-10)
+
+Earlier entries above are historical, not current feature status. The owner/guest frontend is connected and guest submissions are enabled with connectivity requirements. There are four isolated Date Loom tables and three applied migrations. Shared Aura settings/data were not changed.
+
+Production deployment `dpl_BfJ7LyVvRjbcjZePy6KyyidTWXuQ` serves commit `68805eb` with Node 22 and Python 3.12 at https://date-loom-kmokaya864-5310.vercel.app. After the owner disabled Vercel Authentication, anonymous run `48467768816` passed public app shell, guest route shell, JavaScript asset, generated service worker and independent JavaScript/deployed Python golden output checks. This is HTTP acceptance, not interactive browser acceptance or authenticated booking success.
+
+Build.56 is being prepared to ship the new frontend without modifying the immutable build.55 release. Publication is gated by Android CI; preparation alone is not proof of an APK release. Remote CRDT, notifications, account onboarding and device acceptance remain open.

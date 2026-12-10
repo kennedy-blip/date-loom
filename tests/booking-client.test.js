@@ -36,3 +36,11 @@ test('explicit reconciliation is idempotent, maps cancellations and does not ove
  assert.equal(reconcileBookings([],{...source,bookings:[{...row,status:'pending'}]}).events.length,0);
  assert.throws(()=>reconcileBookings([],{...source,bookings:[{...row,ends_at:'invalid'}]}),/Event end/);
 });
+
+test('shareable guest links always use the verified public host, never native localhost',async()=>{
+ const {guestBookingLink}=await import('../src/lib/booking/links.js');
+ assert.equal(guestBookingLink('intro'),'https://date-loom-kmokaya864-5310.vercel.app/?book=intro');
+ const url=new URL(guestBookingLink('a&receipt=private#token'));
+ assert.equal(url.searchParams.get('book'),'a&receipt=private#token');assert.equal(url.hash,'');assert.equal([...url.searchParams].length,1);
+ assert.throws(()=>guestBookingLink(''),/slug/);
+});

@@ -1,5 +1,6 @@
 <script>
  import {onMount} from 'svelte';
+ import {guestBookingLink as link} from '../booking/links.js';
  import {bookingClient} from '../booking/client.js';
  import {bookingBusySnapshot,reconcileBookings} from '../booking/reconcile.js';
  import {validatePage} from '../engines/bookingEngine.js';
@@ -21,7 +22,6 @@
  function unpublish(slug){run(async()=>{await bookingClient.call({action:'unpublish',slug},{owner:true});await refresh();message='Page unpublished. Existing receipts remain accessible to their holders.';});}
  function update(id,status){run(async()=>{await bookingClient.call({action:'status',id,status},{owner:true});await refresh();message='Booking status updated. No email was sent. Import changes to update this device’s calendar.';});}
  function importBookings(){run(async()=>{await refresh();const next=reconcileBookings(events,snapshot);if(!await onReconcile(next.events))throw new Error('Calendar import could not be saved.');message=`${next.imported} booking records reconciled. ${next.skipped} locally edited records left unchanged.`;});}
- function link(slug){if(location.protocol!=='https:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname))return '';return `${location.origin}/?book=${encodeURIComponent(slug)}`;}
 </script>
 <section class="booking-cloud panel-card">
  <h3>Online booking</h3>
@@ -44,7 +44,7 @@
  <div class="panel-card"><strong>{remote.config.title}</strong><p>{remote.slug} · {remote.published?'published':'private'}</p>
  <button class="secondary" disabled={busy} onclick={()=>onLoad(validatePage(remote.config))}>Load {remote.slug} into draft</button>
  {#if remote.published}<button class="secondary" disabled={busy} onclick={()=>unpublish(remote.slug)}>Unpublish {remote.slug}</button>
- {#if link(remote.slug)}<a href={link(remote.slug)} target="_blank" rel="noreferrer">Open guest page · {remote.slug}</a><small>This host supplies the link. Development-preview links are temporary; APK localhost links cannot be shared.</small>{:else}<small>Open Date Loom on a public HTTPS web host to obtain a shareable guest link.</small>{/if}{/if}</div>
+ {#if link(remote.slug)}<a href={link(remote.slug)} target="_blank" rel="noreferrer">Open guest page · {remote.slug}</a><small>Uses the public Date Loom host, including when opened from the APK.</small>{:else}<small>Open Date Loom on a public HTTPS web host to obtain a shareable guest link.</small>{/if}{/if}</div>
  {/each}
  <h4>Guest requests</h4>
  <p>Pending requests block availability. Confirmation is manual; guests check their private receipt. No notification emails are sent.</p>

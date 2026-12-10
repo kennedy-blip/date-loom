@@ -1,0 +1,38 @@
+# Build 55 acceptance ledger
+
+This ledger distinguishes shipped code, automated checks and unfinished acceptance. A green build does not mean every requested feature is complete.
+
+## Verified locally
+
+- JavaScript-only tracked application/configuration sources; zero-TypeScript build guard.
+- 163 Node tests, including shared JS/Python full-output fixtures, seeded scheduling cases, recurrence scopes, conflict/buffer checks, CRDT merge and vault queue behavior.
+- 12 Python unittest methods; local interpreter is Python 3.11.2, not the requested 3.12. CI is configured for 3.12 and must pass separately.
+- Happy DOM integration: calendar CRUD path, Find, explicit energy proposals, private replica consent/reload, honest offline/online queue states, persistent booking builder and availability preview, Inspector missing-service/verified-fixture/offline states. This is not browser/device testing.
+- Vite production build and bundled-font precache.
+- Capacitor sync embeds the actual production web assets in the native project.
+- Kotlin bridge source and JS bridge contract tests for cache-scoped export/share. Native compilation and device operation must be verified separately.
+- Production npm dependency audit has zero reported vulnerabilities. Development dependencies retain advisories in the mandated legacy Vite/Capacitor tooling; no blanket audit-clean claim.
+
+## Cloud state
+
+- User authorized sharing the `aura-tides` Supabase project.
+- Private `dateloom` schema and three tables are applied; RLS enabled and browser roles denied schema/table access (live metadata checked).
+- Existing Aura tables remain present with RLS enabled; no existing app data or Auth settings changed. Full Aura regression tests have not been run.
+- No secure owner/guest API or frontend cloud connection yet. Local draft save is not publication and online status is not synchronization.
+
+## Android release gate
+
+The `Android preview APK` workflow must successfully build and verify a debug-signed APK before publishing `v1.0.0-build.55`. Signature/package/version/bundled-assets checks are required. No placeholder APK or unbuilt download is acceptable. The APK is a sideload preview, not production signing or Play Store certification. No physical-device or emulator acceptance has been performed in this workspace.
+
+## Open acceptance items
+
+- Authenticated owner API and account lifecycle, app-scoped authorization in the shared Auth tenant.
+- Public guest route, opt-in publication, rate limiting/abuse protection, atomic reservation recheck, enforced idempotency, confirmation/decline/cancellation, confirmation-to-calendar reconciliation.
+- Remote CRDT transport and server-side RBAC; local workspace modes do not enforce server authorization.
+- Notifications/reminders, automatic focus regeneration, actual hardware sensor permissions/plugins, device lifecycle/keyboard/file-picking/link behavior.
+- Native device acceptance, offline cold start/reload under airplane mode, install/update signing continuity.
+- Browser end-to-end drag/resize/multitab tests, accessibility review, GPU/GLSL checks and measured performance targets.
+- Broader recurrence/parser/ICS coverage beyond documented supported subsets; full Google Calendar/Calendly parity is not claimed.
+- Production web/API deployment and deployed end-to-end verification.
+
+Use the release notes and in-app honest-status labels to communicate these limitations. Do not convert this ledger to all-green based only on unit tests or successful APK assembly.

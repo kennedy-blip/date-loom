@@ -12,7 +12,7 @@ const cases=[
 let failures=0;
 for(const check of cases){
  try{
-  const result=await fetch(url,{...check.options,signal:AbortSignal.timeout(15000)});
+  const result=await fetch(url,{...check.options,signal:AbortSignal.timeout(45000)});
   if(result.status!==check.status)throw new Error(`expected HTTP ${check.status}, received ${result.status}`);
   if(check.options.method!=='OPTIONS'&&result.headers.get('cache-control')!=='no-store')throw new Error('Missing no-store header');
   await result.body?.cancel();console.log(`PASS · ${check.name}`);

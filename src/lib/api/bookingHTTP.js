@@ -4,10 +4,10 @@ const headers={'content-type':'application/json; charset=utf-8','cache-control':
 const response=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...headers,...(status===429?{'retry-after':'60'}:{}),...(status===405?{allow:'POST, OPTIONS'}:{})}});
 async function readJSON(request){
  if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')throw {status:415,message:'Send application/json'};
- const size=Number(request.headers.get('content-length'));if(Number.isFinite(size)&&size>MAX_BODY)throw {status:413,message:'Request too large'};
+ const size=Number(request.headers.get('content-length'));if(Number.isFinite(size)&&size>MAX_BODY){request.body?.cancel().catch(()=>{});throw {status:413,message:'Request too large'};}
  const reader=request.body?.getReader();if(!reader)throw {status:400,message:'A request body is required'};
  const chunks=[];let length=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>MAX_BODY){await reader.cancel();throw {status:413,message:'Request too large'};}chunks.push(value);}}
+ try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>MAX_BODY){reader.cancel().catch(()=>{});throw {status:413,message:'Request too large'};}chunks.push(value);}}
  finally{reader.releaseLock();}
  const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw {status:400,message:'Invalid JSON body'};}

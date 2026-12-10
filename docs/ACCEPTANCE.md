@@ -68,3 +68,7 @@ Build.56 is being prepared to ship the new frontend without modifying the immuta
 ## Build.56 published evidence
 
 Android run `48467962208` passed and published `v1.0.0-build.56` from application commit `3e3402eb31348d324eb52f804a184e59bc30c8d9`. APK size is 3,928,922 bytes; signature/package/versionCode 56/bundled assets checked by CI. The UTC/New York/Nairobi web matrix `48467962233` passed. Production deployment `dpl_Aha4w9UgiLcSNdhg77qXFkKJWi3U` is READY and promoted with this same application commit. Anonymous production web/Python parity recheck `48468268668` passed. Node tests now total 190, including stable public guest-link encoding for native clients. No real-account production booking or device test is implied by these results.
+
+## Build.57 native reminders scope
+
+Implemented opt-in Capacitor Android local notifications, permission denial handling, saved-event reconciliation, recurring exceptions, edit/delete/disable cancellation, 30-day/64-notification limits and a delivery-test button. 194 Node tests plus synthetic DOM and production build pass locally. Plugin source includes Android notification permission and boot restoration receiver; actual reboot/delivery behavior remains unverified. `docs/PHYSICAL-DEVICE.md` and `scripts/physical-device-check.sh` define the physical acceptance gate. No adb/phone is available in this workspace. Production merge must not be described as device-accepted without that evidence.

@@ -1,10 +1,12 @@
 <script>
+ import BookingCloud from './BookingCloud.svelte';
  import {onMount} from 'svelte';
  import {loadSetting,saveSetting} from '../db/vault.js';
  import {validatePage,bookingSlots} from '../engines/bookingEngine.js';
  import {calendarOccurrences} from '../engines/occurrences.js';
  import {instantToWall,wallToInstant} from '../engines/wallClock.js';
  export let events=[];
+ export let onReconcile=async()=>false;
  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
  const today=instantToWall(new Date(),zone).slice(0,10);
  const end=new Date(`${today}T00:00:00Z`);end.setUTCDate(end.getUTCDate()+30);
@@ -28,7 +30,7 @@
  const time=value=>new Intl.DateTimeFormat('en',{timeZone:page.timeZone,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(value));
 </script>
 <p>Build your booking page, with a little breathing room.</p>
-<div class="info-strip">Private device draft · not published. Guest submissions require an online booking service, which is not connected.</div>
+<div class="info-strip">Device draft · saving below does not publish. Online publication requires sign-in and explicit consent in the Online booking section.</div>
 {#if !ready}<p role="status">Loading saved page…</p>{:else}
 <form onsubmit={e=>{e.preventDefault();save();}}>
  <label>Page title<input required maxlength="100" bind:value={page.title}/></label>
@@ -63,6 +65,7 @@
  <button class="primary" type="submit" disabled={saving}>{saving?'Saving…':'Save booking draft'}</button>
  <p role="status">{!hasSaved?'Not yet saved on this device':dirty?'Unsaved changes':'Draft matches saved settings'}{message?` · ${message}`:''}</p>
 </form>
+<BookingCloud {page} {events} {onReconcile} onLoad={value=>{page=value;typeId=page.types[0].id;previewDate=page.dateStart;}}/>
 <h3>Availability preview</h3>
 <p>Checks this device’s calendar, including recurring events and focus time. It does not reserve a slot or send invitations.</p>
 <label>Preview meeting<select bind:value={typeId}>{#each page.types as type}<option value={type.id}>{type.name} · {type.duration} min</option>{/each}</select></label>
@@ -70,6 +73,6 @@
 <button class="secondary" onclick={search}>Check available times</button>
 {#if searched}<div class="slot-buttons">{#each results as result}<button class:chosen={slot===result.start} onclick={()=>slot=result.start}>{time(result.start)}</button>{/each}</div>{#if !results.length}<p>No available slots for this date and notice period.</p>{/if}{/if}
 {#if slot}<p role="status">Preview only: {time(slot)}. Nothing has been reserved.</p>{/if}
-<button class="primary" disabled>Guest submission unavailable · service not connected</button>
+<button class="primary" disabled>Guest submission uses the published guest page</button>
 {/if}
 {#if error}<p class="form-error" role="alert">{error}</p>{/if}

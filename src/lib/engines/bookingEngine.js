@@ -48,5 +48,5 @@ export function validateGuest(input,type){
  return {name,email,requestId,start:new Date(start).toISOString(),answers};
 }
 export function bookingEvent(booking){
- return {id:`booking-${booking.id}`,bookingId:booking.id,title:`${booking.typeName} · ${booking.guestName||'Guest'}`,start:booking.start,end:booking.end,calendar:'bookings',timeZone:booking.timeZone,meetingUrl:booking.meetingUrl||'',location:booking.locationText||'',status:booking.status==='confirmed'?'CONFIRMED':booking.status==='declined'?'CANCELLED':'TENTATIVE',pinned:true,flexible:false,load:'medium'};
+ return {id:`booking-${booking.id}`,bookingId:booking.id,title:`${booking.typeName} · ${booking.guestName||'Guest'}`,start:booking.start,end:booking.end,calendar:'bookings',timeZone:booking.timeZone,meetingUrl:booking.meetingUrl||'',location:booking.locationText||'',video:!!booking.meetingUrl,status:booking.status==='confirmed'?'CONFIRMED':['declined','cancelled'].includes(booking.status)?'CANCELLED':'TENTATIVE',pinned:true,flexible:false,load:'medium'};
 }

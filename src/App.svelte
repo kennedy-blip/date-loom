@@ -155,7 +155,7 @@
  </main>
  <button class="help-button" onclick={()=>drawer='A little help'}>?</button>
  {#if drawer}<div class="drawer-backdrop" onclick={()=>drawer=''} role="presentation"></div><aside class="drawer"><div class="drawer-heading"><span class="eyebrow">A LITTLE MORE POSSIBILITY</span><button onclick={()=>{drawer='';search='';}} aria-label="Close drawer"><X size={21}/></button></div><h2>{drawer}</h2>
- {#if drawer==='Booking pages'}<BookingDrawer {events}/>
+ {#if drawer==='Booking pages'}<BookingDrawer {events} onReconcile={async next=>{events=next;return await persist();}}/>
  {:else if drawer==='Loom Find'}<FindDrawer {events} {anchor} {tier} onChoose={slot=>{openEditor(null,new Date(slot.start));const local=instantToWall(slot.start,eventZone);date=local.slice(0,10);time=local.slice(11,16);duration=slot.duration;eventAttendees=slot.attendees.slice(1);title=slot.attendees.length>1?`Meeting with ${slot.attendees.slice(1).map(a=>a.name).join(', ')}`:'Time to connect';drawer='';}}/>
  {:else if drawer==='Focus & energy'}<EnergyPanel {events} {anchor} {tier} onApply={next=>{events=next;persist();notify('Accepted energy-friendly moves applied');}} onFocus={()=>{openEditor();title='Deep work';calendar='focus';pinned=true;drawer='';}}/>
  {:else if drawer==='Sync & share'}<SyncDrawer {events} {anchor} {notify} onImportEvents={async imported=>{events=[...events,...imported.filter(e=>!events.some(x=>x.id===e.id))];if(!await persist())throw new Error('Import is not saved. Export a backup before closing.');}} onMerge={async payload=>{const result=await mergeReplica(payload);events=result.events;storageState='Saved on this device';return result;}}/>

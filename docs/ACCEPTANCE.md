@@ -64,3 +64,7 @@ Earlier entries above are historical, not current feature status. The owner/gues
 Production deployment `dpl_BfJ7LyVvRjbcjZePy6KyyidTWXuQ` serves commit `68805eb` with Node 22 and Python 3.12 at https://date-loom-kmokaya864-5310.vercel.app. After the owner disabled Vercel Authentication, anonymous run `48467768816` passed public app shell, guest route shell, JavaScript asset, generated service worker and independent JavaScript/deployed Python golden output checks. This is HTTP acceptance, not interactive browser acceptance or authenticated booking success.
 
 Build.56 is being prepared to ship the new frontend without modifying the immutable build.55 release. Publication is gated by Android CI; preparation alone is not proof of an APK release. Remote CRDT, notifications, account onboarding and device acceptance remain open.
+
+## Build.56 published evidence
+
+Android run `48467962208` passed and published `v1.0.0-build.56` from application commit `3e3402eb31348d324eb52f804a184e59bc30c8d9`. APK size is 3,928,922 bytes; signature/package/versionCode 56/bundled assets checked by CI. The UTC/New York/Nairobi web matrix `48467962233` passed. Production deployment `dpl_Aha4w9UgiLcSNdhg77qXFkKJWi3U` is READY and promoted with this same application commit. Anonymous production web/Python parity recheck `48468268668` passed. Node tests now total 190, including stable public guest-link encoding for native clients. No real-account production booking or device test is implied by these results.

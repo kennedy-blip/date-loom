@@ -1,6 +1,16 @@
-# Date Loom · build 55
+# Date Loom · build 56
 
 A calendar-first Svelte 5 / JavaScript web application. No TypeScript or date libraries.
+
+## Current downloads and verification
+
+- [Public web app](https://date-loom-kmokaya864-5310.vercel.app)
+- [Build.56 Android preview and checksums](https://github.com/kennedy-blip/date-loom/releases/tag/v1.0.0-build.56) — debug-signed, package `com.dateloom.app`, versionCode 56. Export backups before any uninstall; CI debug signing keys may differ between builds.
+- Build.56 app commit: `3e3402eb31348d324eb52f804a184e59bc30c8d9`. Android run `48467962208` and web timezone matrix `48467962233` succeeded. Anonymous deployed web/Python parity run `48468268668` passed after production promotion.
+- 190 Node tests and synthetic owner/guest UI scenarios pass; CI also runs Python 3.12 tests. See [acceptance ledger](docs/ACCEPTANCE.md) for evidence and limits.
+- Not finished: real-account production booking acceptance, account onboarding, remote calendar CRDT transport, native reminders/push, and real-device acceptance. Successful builds do not establish full Google Calendar/Calendly parity.
+
+Older build.55 release references below are historical; that release was preserved unchanged.
 
 ## Run
 
